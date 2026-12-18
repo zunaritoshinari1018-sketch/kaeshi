@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>カエシは新しい場所に移りました</title>
+    <meta http-equiv="refresh" content="5; url=https://nagi-app.github.io/kaeshi/" />
+    <style>
+      body { font-family: system-ui, -apple-system, "Hiragino Sans", sans-serif; margin: 0; padding: 2rem 1.25rem; line-height: 1.7; background: #eef2f1; color: #10201e; }
+      main { max-width: 32rem; margin: 0 auto; background: #fff; border-radius: 14px; padding: 1.5rem; }
+      h1 { font-size: 1.25rem; color: #0a6b62; margin-top: 0; }
+      a.btn { display: block; text-align: center; background: #0a6b62; color: #fff; padding: 0.9rem; border-radius: 12px; text-decoration: none; font-weight: 600; margin: 1rem 0; }
+      ol { padding-left: 1.25rem; }
+      small { color: #4e605d; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>カエシは新しい場所に移りました</h1>
+      <p>5秒後に自動で移動します。</p>
+      <a class="btn" href="https://nagi-app.github.io/kaeshi/">新しいカエシを開く</a>
+      <p><strong>ホーム画面に追加していた方へ</strong></p>
+      <ol>
+        <li>今のホーム画面のアイコンは長押しして削除してください。</li>
+        <li>新しいカエシを開き、共有ボタン →「ホーム画面に追加」で追加し直してください。</li>
+        <li>AIを使っていた方は、「AIの設定」からもう一度ダウンロードしてください(Wi-Fi推奨)。</li>
+      </ol>
+      <small>古い場所に保存していたデータは自動で消えます。</small>
+    </main>
+    <script>
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.getRegistrations().then((rs) => rs.forEach((r) => r.unregister()));
+      }
+      if (window.caches) caches.keys().then((ks) => ks.forEach((k) => caches.delete(k)));
+    </script>
+  </body>
+</html>
